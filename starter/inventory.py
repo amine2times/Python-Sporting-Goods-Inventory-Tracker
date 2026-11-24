@@ -12,26 +12,42 @@ Before your final push you'll rename this folder to analysis/.
 import json
 
 
-class YourInventoryItem:
+class Item:
     """
     TODO: rename this class to something that fits your scenario, and
     write a real docstring. What does one of these represent? At minimum
     you'll need a name and a quantity. Add what your stakeholder asked
     for, not more and not less.
     """
-
-    def __init__(self):
+    """
+    
+    This class represent an individual item available from the dataset provided. It will include name, quantity of the item as well as category it belongs to.
+    
+    """
+    def __init__(self, name, quantity, size, category):
         # TODO: add your own parameters (self, plus each attribute you're
         # tracking) and store each one as self.whatever = whatever.
+
+        self.name = name
+        self.quantity = quantity
+        self.size = size
+        self.category = category
         pass
 
     def is_low_stock(self):
-        """TODO: write your own docstring."""
+        """This will return True or False whether the item has inventory less than 3 available  """
+        if self.quantity < 3:
+            return True
+        else:
+            return False
         # TODO: return True or False. Your stakeholder didn't say what
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
         pass
-
+Running_Shoes = Item("running_shoes", 5, "M", "footwear")
+Water_Bottle = Item("water bottle", 2, "32oz", "accessories")
+print(f"is lowstock for running shoes {Running_Shoes.is_low_stock()}")
+print(f"is lowstock for water bottle {Water_Bottle.is_low_stock()}")
 
 def read_batch_file(filepath):
     """

@@ -17,13 +17,13 @@
 > would you check it?
 
 1. Assumption 1
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   - **Question:** What is considered low stock?
+   - **Assumption:** I would assume anything below 3 would be considered low stock.
+   - **Risk:** If the assumption is wrong I would check it by verifying with shareholders and then change up the conditional statement to correctly validate if it item is low stock.
 2. Assumption 2
-   - **Question:** _TODO_
-   - **Assumption:** _TODO_
-   - **Risk:** _TODO_
+   - **Question:** What should I do with an item without a category?
+   - **Assumption:** I should create a new category maybe called unlabeled.
+   - **Risk:** It might skew data if there are items that are supposed to belong to a category that are missing.
 
 ## The 3+ edge cases you found and handled
 
