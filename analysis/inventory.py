@@ -1,28 +1,9 @@
-"""
-Command-line inventory tracker -- you choose the scenario.
-
-See ../PROJECT_OVERVIEW.md to pick your stakeholder and data file. Design your own
-class for one inventory item, based on what *your* stakeholder needs.
-There's no single right set of attributes, and that's on purpose.
-
-Run it from your repo's top folder (not from inside this folder):
-    python3 starter/inventory.py
-Before your final push you'll rename this folder to analysis/.
-"""
 import json
 
 
 class Item:
     """
-    TODO: rename this class to something that fits your scenario, and
-    write a real docstring. What does one of these represent? At minimum
-    you'll need a name and a quantity. Add what your stakeholder asked
-    for, not more and not less.
-    """
-    """
-    
     This class represent an individual item available from the dataset provided. It will include name, quantity of the item as well as category it belongs to.
-    
     """
     def __init__(self, name, quantity, size, category):
         # TODO: add your own parameters (self, plus each attribute you're
@@ -34,6 +15,7 @@ class Item:
         self.category = category
         pass
 
+
     def is_low_stock(self):
         """This will return True or False whether the item has inventory less than 3 available  """
         if self.quantity < 3:
@@ -44,20 +26,9 @@ class Item:
         # "low" means, so decide, and write down the assumption in
         # REFLECTION.md's "Assumptions" section.
         pass
-Running_Shoes = Item("running_shoes", 5, "M", "footwear")
-Water_Bottle = Item("water bottle", 2, "32oz", "accessories")
-print(f"is lowstock for running shoes {Running_Shoes.is_low_stock()}")
-print(f"is lowstock for water bottle {Water_Bottle.is_low_stock()}")
+    
 
 def read_batch_file(filepath):
-    """
-    Read the batch file at `filepath` and return a list of its lines
-    (strings), unchanged. Deciding whether a line is usable happens in
-    validate_line(), not here. Use this docstring as the model for the
-    ones you write below: what the function does, what it takes, and what
-    it returns.
-    """
-    # TODO: implement
     lines = []
 
     with open(filepath, "r") as file:
@@ -68,7 +39,7 @@ def read_batch_file(filepath):
 
 def get_command(fields):
     """Identify the command and check its required fields."""
-    command = fields[0].upper()
+    command = fields[0].casefold()
     expected_counts = {"ADD": 4, "REMOVE": 3, "SEARCH": 2}
 
     if command not in expected_counts:
@@ -85,14 +56,6 @@ def get_command(fields):
 
 
 def validate_line(line):
-    """TODO: write your own docstring. What makes an ADD, REMOVE, or
-    SEARCH line valid? What do you return for a valid line, and what for
-    an invalid one?"""
-    # TODO: implement. One choice worth making on purpose: a quantity can
-    # be present but not a number ("five"). Wrap int(quantity) in a
-    # try/except ValueError. That asks Python "did this work?" instead
-    # of trying to predict every way it could fail.
-
     """Return (fields, None) for a valid line or (None, reason) for an invalid line."""
     fields = [field.strip() for field in line.split(",")]
 
@@ -127,13 +90,7 @@ def validate_line(line):
 
 
 def process_transactions(lines):
-    """TODO: write your own docstring."""
-    # TODO: implement. Loop over the lines, apply each valid one to your
-    # collection of items, and print a specific message for each line
-    # you skip. Return the collection at the end. The full inventory
-    # printout is print_summary's job, not this function's.
-
-    """Apply transactions in file order and return a dictionary of items."""
+    """Apply transactions in order, print search results and skip reasons, and return the inventory dictionary."""
     items_by_name = {}
 
     for line_number, line in enumerate(lines, start=1):
@@ -183,16 +140,12 @@ def process_transactions(lines):
 
 
 def find_item(items, name):
-    """TODO: write your own docstring."""
-    # TODO: implement
+    """Return the item by name, ignoring capitalization, or None if missing."""
     return items.get(name.casefold())
     pass
 
 
 def export_to_json(items, filepath="inventory.json"):
-    """TODO: write your own docstring. json.dump can't write your objects
-    directly, so turn each one into a dict first."""
-    # TODO: implement
     """Write the inventory to a JSON file and return the file path."""
     records = []
 
@@ -212,9 +165,6 @@ def export_to_json(items, filepath="inventory.json"):
 
 
 def print_summary(items):
-    """TODO: write your own docstring."""
-    # TODO: implement. This one only prints, so it doesn't need to return
-    # anything.
     """Print all inventory items and a separate list of low-stock items."""
     low_stock_items = []
 

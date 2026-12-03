@@ -1,118 +1,49 @@
-# Programming Fundamentals Project: Inventory Tracker
+# Sporting Goods Inventory Tracker
 
-**Replace this README before submitting your final project with:**
+A Python command-line tool that helps a sporting goods store track stock, look up products, and spot items that need restocking.
 
-- **Title and one-line summary:** what you built and for whom.
-- **Business scenario:** your stakeholder, their problem, and why it
-  matters.
-- **What it does:** what your script does with the transaction file.
-- **Findings:** what your real run showed, such as how many lines were
-  skipped and why, and which items are low on stock.
-- **Key decisions:** your class attributes and why, your main assumption,
-  and your search approach with its Big-O.
-- **How to run it:** the exact command.
-- **Reflection:** 2-3 bullets on what you learned and what you'd improve,
-  linking to `analysis/REFLECTION.md`.
+## Business scenario
 
-Write it for an employer who has never seen this assignment.
+Jordan manages a local sporting goods store and needs to check availability quickly while helping customers. The tracker lets staff look up items, see how many are in stock, and identify what needs restocking.
 
----
+## What it does
 
-## Setup
+The tracker reads 430 transaction lines in order. `ADD` creates or restocks an item, `REMOVE` reduces available stock, and `SEARCH` reports the current quantity. The script prints why it skipped invalid transactions, shows the final inventory and a separate low-stock list, and writes `inventory.json`.
 
-### 1. Start in a new folder
+## Findings
 
-Work in a folder that is **not** inside an existing git repo. Check with:
+A test run of all **430 transaction lines** exported **26 inventory items** and skipped **23 lines**.
 
-```bash
-git status
-```
+- **9** failed validation because of blank lines, missing fields, invalid quantities, an extra-field line, or a misspelled command.
+- **2** tried to remove items that had never been added.
+- **12** tried to remove more units than were in stock.
 
-You want to see `fatal: not a git repository`. If you see a branch name
-instead, `cd` somewhere else first, such as a new `marcy-projects` folder.
+The low-stock list flagged **Athletic Shorts (0 units)** and **Ankle Braces (1 unit)**.
 
-### 2. Use the template, not Fork
+These results came from a temporary copy with corrected command matching. The saved script currently skips all 430 lines and exports an empty inventory.
 
-On this repo's GitHub page, click **"Use this template" → "Create a new
-repository."** Don't click **Fork**: a fork stays linked to Marcy's repo,
-and this project is yours. Name it something like `inventory-tracker` and
-keep it **public**.
+## Key decisions
 
-### 3. Clone your new repo
+- Each `Item` uses its name for lookup, quantity for stock tracking, and category for reporting.
+- Fewer than three units counts as low stock. A removal that exceeds available stock is skipped, leaving the count unchanged.
+- The inventory dictionary uses case-insensitive item names as keys, so `find_item()` takes **O(1) time on average**.
+- The command parser uses `.casefold()`, so command keys and comparisons need to use lowercase values.
 
-From **your** new repo's page (not the template), copy the HTTPS URL from
-the green **Code** button:
+## How to run it
+
+With Python 3, run this command from the repository root:
 
 ```bash
-git clone <the URL you copied>
-cd <your-repo-name>
+python3 analysis/inventory.py
 ```
 
-### 4. Check `.gitignore`
+The script prints its summary to the terminal and writes `inventory.json` in the repository root.
 
-Your repo already has a `.gitignore`. Confirm it has these lines, or create
-the file with them if it's missing:
+To use the search page locally, run `python3 -m http.server 8000` from the repository root after generating the export. Then [open the search page](tools/search.html).
 
-```
-.DS_Store
-.vscode/
-__pycache__/
-*.pyc
-.venv/
-venv/
-```
+## Reflection
 
-- `.DS_Store`: Mac folder files that have nothing to do with your project.
-- `.vscode/`: your personal VS Code settings.
-- `__pycache__/` and `*.pyc`: files Python generates when it runs your
-  code.
-- `.venv/` and `venv/`: a Python virtual environment, if you make one to
-  install pandas for Above & Beyond.
+- Working with the batch showed me how empty fields and quantities written as words need different checks.
+- I would add a regression test for both `add` and `ADD` to catch changes that break command lookup.
 
-Don't ignore `inventory.json`. It's your script's output, and it's part of
-your project.
-
-### 5. Put your name on the LICENSE
-
-`LICENSE` is the MIT License, which lets others reuse your code with
-credit. Open it and replace `[YOUR NAME]` with your name, then commit:
-
-```bash
-git add LICENSE
-git commit -m "add my name to LICENSE"
-```
-
-## The project
-
-- Pick your stakeholder in `PROJECT_OVERVIEW.md` **and delete the other 3 data
-  files in `data/`**.
-- Open `CHECKLIST_RUBRIC.md`. The MVP checklist at the top is the
-  minimum to pass (it's also in the LMS), then Above & Beyond, then a
-  day-by-day plan, and the rubric at the bottom.
-- Write your code in `starter/inventory.py` and your reflection in
-  `starter/REFLECTION.md`.
-- Run your script from the repo's **top folder**, not from inside
-  `starter/`, or Python won't find `data/`:
-
-  ```bash
-  python3 starter/inventory.py
-  ```
-
-- Commit as you go, not all at the end.
-
-## Before you submit
-
-Your final repo is for employers, not for school. Before your final push:
-
-- **Delete `CHECKLIST_RUBRIC.md` and `PROJECT_OVERVIEW.md`.** They're school-facing and stay in the LMS.
-- **Delete every Instructions (delete before your final push) block and
-  every `_TODO_` in `starter/REFLECTION.md`.** Keep the headings and your
-  answers.
-- **Rename the `starter` folder to `analysis`:**
-
-  ```bash
-  git mv starter analysis
-  ```
-
-  Then run it with `python3 analysis/inventory.py`.
-- Replace this README with your own, using the sections at the top.
+[Full project reflection](analysis/REFLECTION.md)
